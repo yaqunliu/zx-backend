@@ -1,0 +1,1904 @@
+basePath: /
+definitions:
+  handler.LoginRequest:
+    properties:
+      code:
+        type: string
+      phone:
+        type: string
+    required:
+    - code
+    - phone
+    type: object
+  handler.LoginResponse:
+    properties:
+      token:
+        type: string
+      user: {}
+    type: object
+  handler.SendCodeRequest:
+    properties:
+      phone:
+        type: string
+    required:
+    - phone
+    type: object
+  model.BusinessLayout:
+    properties:
+      cooperation_cases:
+        description: 合作案例
+        items:
+          $ref: '#/definitions/model.CooperationCase'
+        type: array
+      main_businesses:
+        description: 主营业务，3条
+        items:
+          $ref: '#/definitions/model.MainBusiness'
+        type: array
+    type: object
+  model.CompanyControllerAdvice:
+    properties:
+      cooperation_competition:
+        description: 合作与竞争
+        type: string
+      industry_insights:
+        description: 行业启示
+        type: string
+    type: object
+  model.CompanyData:
+    properties:
+      core_competitiveness:
+        description: 核心竞争力（4条）
+        items:
+          $ref: '#/definitions/model.CoreCompetitiveness'
+        type: array
+      financial_indicators:
+        description: 财务指标对比（4条）
+        items:
+          $ref: '#/definitions/model.FinancialIndicator'
+        type: array
+      financial_performance:
+        description: 财务表现
+        items:
+          $ref: '#/definitions/model.FinancialPerformance'
+        type: array
+      key_indicators:
+        allOf:
+        - $ref: '#/definitions/model.KeyIndicators'
+        description: 关键财务指标
+      overview:
+        allOf:
+        - $ref: '#/definitions/model.CompanyOverview'
+        description: 公司概况
+      product_structure:
+        description: 产品结构（top2-3）
+        items:
+          $ref: '#/definitions/model.ProductStructure'
+        type: array
+    type: object
+  model.CompanyOverview:
+    properties:
+      founded_time:
+        description: 成立时间
+        type: string
+      listed_time:
+        description: 上市时间
+        type: string
+      main_products:
+        description: 主要产品
+        type: string
+    type: object
+  model.CompanyProfile:
+    properties:
+      company_name:
+        type: string
+      core_features:
+        description: 核心特征
+        items:
+          $ref: '#/definitions/model.CoreFeature'
+        type: array
+      executives:
+        description: 高管信息
+        items:
+          $ref: '#/definitions/model.Executive'
+        type: array
+      governance_tags:
+        description: 不超过5个
+        items:
+          type: string
+        type: array
+      stock_code:
+        type: string
+    type: object
+  model.CompetitionItem:
+    properties:
+      description:
+        description: 描述
+        type: string
+      evidence:
+        description: 用数字说明
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.CompetitionLandscape:
+    properties:
+      competition_focus:
+        description: 竞争焦点分析（3条）
+        items:
+          $ref: '#/definitions/model.CompetitionItem'
+        type: array
+      domestic_players:
+        description: 国内主要玩家（2-4个）
+        items:
+          $ref: '#/definitions/model.CompetitorInfo'
+        type: array
+      international_giants:
+        description: 国际巨头（2个）
+        items:
+          $ref: '#/definitions/model.CompetitorInfo'
+        type: array
+    type: object
+  model.CompetitorInfo:
+    properties:
+      description:
+        description: 称为巨头的原因
+        type: string
+      name:
+        description: 名称
+        type: string
+      tag:
+        description: 对描述的总结，不超过6个字
+        type: string
+    type: object
+  model.CooperationCase:
+    properties:
+      description:
+        description: 描述
+        type: string
+      evaluation:
+        description: 合作商评价
+        type: string
+      partner:
+        description: 合作商名称
+        type: string
+    type: object
+  model.CoreCompetitiveItem:
+    properties:
+      evidence:
+        description: 佐证，4条，每条12字以内
+        items:
+          type: string
+        type: array
+      title:
+        description: 标题，8字以内
+        type: string
+    type: object
+  model.CoreCompetitiveness:
+    properties:
+      description:
+        description: 描述（3条，每条<20个汉字）
+        items:
+          type: string
+        type: array
+      title:
+        description: 标题（<8个汉字）
+        type: string
+    type: object
+  model.CoreFeature:
+    properties:
+      content:
+        description: 内容（<100个汉字）
+        type: string
+      title:
+        description: 标题（<8个汉字）
+        type: string
+    type: object
+  model.CoreStrategy:
+    properties:
+      description:
+        description: 描述，100字
+        type: string
+      tag:
+        description: 标签，6字以内
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.DeepCompanyAnalysis:
+    properties:
+      annual_report_pdf_url:
+        description: 年报PDF地址
+        type: string
+      annual_report_title:
+        description: 年报标题
+        type: string
+      business_layout:
+        allOf:
+        - $ref: '#/definitions/model.BusinessLayout'
+        description: 业务布局
+      company_overview:
+        allOf:
+        - $ref: '#/definitions/model.DeepCompanyOverview'
+        description: 公司概况
+      core_competitiveness:
+        description: 核心竞争力，3条
+        items:
+          $ref: '#/definitions/model.CoreCompetitiveItem'
+        type: array
+      development_roadmap:
+        description: 发展路线图
+        items:
+          $ref: '#/definitions/model.RoadmapItem'
+        type: array
+      financial_performance:
+        description: 财务表现
+        items:
+          $ref: '#/definitions/model.FinancialPerfItem'
+        type: array
+      financial_risks:
+        description: 财务风险，2条
+        items:
+          $ref: '#/definitions/model.FinancialRiskItem'
+        type: array
+      future_outlook:
+        description: 未来展望，3条
+        items:
+          $ref: '#/definitions/model.FutureOutlookItem'
+        type: array
+      product_comparison:
+        description: 产品对比条目，包含自己和2个左右主要竞争对手
+        items:
+          $ref: '#/definitions/model.ProductCompareItem'
+        type: array
+      risk_assessment:
+        description: 风险评估，4条
+        items:
+          $ref: '#/definitions/model.RiskAssessmentItem'
+        type: array
+    type: object
+  model.DeepCompanyOverview:
+    properties:
+      controlling_shareholder:
+        description: 控股股东
+        type: string
+      core_strategies:
+        description: 核心战略，2条
+        items:
+          $ref: '#/definitions/model.CoreStrategy'
+        type: array
+      founding_time:
+        description: 成立时间
+        type: string
+      introduction:
+        description: 公司简介，500字以内
+        type: string
+      latest_financing:
+        description: 最新融资
+        type: string
+      listing_location:
+        description: 上市地点
+        type: string
+      milestones:
+        description: 重要里程碑
+        items:
+          $ref: '#/definitions/model.Milestone'
+        type: array
+    type: object
+  model.DeepIndustryAnalysis:
+    properties:
+      competition_landscape:
+        allOf:
+        - $ref: '#/definitions/model.CompetitionLandscape'
+        description: 竞争格局
+      industry_chain:
+        allOf:
+        - $ref: '#/definitions/model.DeepIndustryChain'
+        description: 产业链全景图
+      macro_environment:
+        allOf:
+        - $ref: '#/definitions/model.MacroEnvironment'
+        description: 宏观环境
+      market_scale:
+        allOf:
+        - $ref: '#/definitions/model.DeepMarketScale'
+        description: 市场规模
+    type: object
+  model.DeepIndustryChain:
+    properties:
+      downstream:
+        description: 下游：4条说明，每条不超过7个字
+        items:
+          type: string
+        type: array
+      midstream:
+        description: 中游：4条说明，每条不超过7个字
+        items:
+          type: string
+        type: array
+      upstream:
+        description: 上游：4条说明，每条不超过7个字
+        items:
+          type: string
+        type: array
+    type: object
+  model.DeepInvestmentAdvice:
+    properties:
+      company_controller_advice:
+        allOf:
+        - $ref: '#/definitions/model.CompanyControllerAdvice'
+        description: 上市公司实控人投资建议
+      company_value_assessment:
+        description: 公司价值评估，4条
+        items:
+          type: string
+        type: array
+      final_conclusion:
+        description: 最终结论
+        type: string
+      fund_investment_advice:
+        allOf:
+        - $ref: '#/definitions/model.FundInvestmentAdvice'
+        description: 大型公募基金投资建议
+      industry_investment_opportunities:
+        description: 行业投资机会总结，4条
+        items:
+          type: string
+        type: array
+    type: object
+  model.DeepMarketScale:
+    properties:
+      china:
+        allOf:
+        - $ref: '#/definitions/model.MarketScaleData'
+        description: 中国市场规模
+      global:
+        allOf:
+        - $ref: '#/definitions/model.MarketScaleData'
+        description: 全球市场规模
+    type: object
+  model.DeepSummary:
+    properties:
+      core_conclusion:
+        description: 核心结论，不超过150字
+        type: string
+      core_features:
+        description: 核心特征，4条
+        items:
+          $ref: '#/definitions/model.CoreFeature'
+        type: array
+      final_conclusion:
+        description: 最终结论，不超过100字
+        type: string
+      investment_opportunities:
+        description: 投资机遇，4条，每条不超过100字
+        items:
+          type: string
+        type: array
+      risk_challenges:
+        description: 风险挑战，4条，每条不超过100字
+        items:
+          type: string
+        type: array
+    type: object
+  model.Executive:
+    properties:
+      age:
+        description: 年龄
+        type: integer
+      high_degree:
+        description: 学历
+        type: string
+      hold_num:
+        description: 持股数（可能为null）
+        type: integer
+      incumbent_time:
+        description: 任职时间
+        type: string
+      name:
+        description: 姓名
+        type: string
+      position:
+        description: 职务
+        type: string
+      position_type_code:
+        description: 职位类型代码
+        type: string
+      resume:
+        description: 简历
+        type: string
+      salary:
+        description: 薪酬（可能为null）
+        type: integer
+      sex:
+        description: 性别
+        type: string
+    type: object
+  model.ExecutiveLevelOpportunity:
+    properties:
+      background:
+        description: 背景依据（≤300字）
+        type: string
+      entry_logic:
+        description: 切入逻辑（≤300字）
+        type: string
+      matched_services:
+        description: 可匹配服务方向
+        items:
+          type: string
+        type: array
+      pain_point_ids:
+        description: 关联痛点ID
+        items:
+          type: string
+        type: array
+      reasonability_level:
+        description: 合理性等级：高/中/低
+        type: string
+      reasonability_reason:
+        description: 合理性原因（≤100字）
+        type: string
+      target_person:
+        description: 目标对象（姓名+职位）
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.FinancialEvidence:
+    properties:
+      comparison:
+        description: 例如：上一周期环比
+        type: string
+      name:
+        description: 指标名称
+        type: string
+      number:
+        description: 指标数值
+        type: string
+    type: object
+  model.FinancialIndicator:
+    properties:
+      company_value:
+        description: 公司数据
+        type: string
+      evaluation:
+        description: 评价（优/良/差）
+        type: string
+      indicator:
+        description: 指标名称
+        type: string
+      industry_avg:
+        description: 行业平均数据
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.FinancialPerfItem:
+    properties:
+      evidence:
+        description: 3条，能够佐证说明财务数字的指标
+        items:
+          $ref: '#/definitions/model.FinancialEvidence'
+        type: array
+      financial_description:
+        description: 数值描述
+        type: string
+      financial_indicator:
+        description: 财务指标，例如：毛利率、现金流、营收
+        type: string
+      financial_number:
+        description: 数值
+        type: string
+      title:
+        description: 标题
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.FinancialPerformance:
+    properties:
+      description:
+        description: 描述（3条，每条<20个汉字）
+        items:
+          type: string
+        type: array
+      title:
+        description: 标题（<8个汉字）
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.FinancialRiskItem:
+    properties:
+      description:
+        description: 描述，最好带有数字
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.FundInvestmentAdvice:
+    properties:
+      long_term:
+        description: 短期策略
+        type: string
+      short_term:
+        description: 长期策略
+        type: string
+    type: object
+  model.FutureOutlookItem:
+    properties:
+      evidence:
+        description: 佐证，3-4条，每条不超过100字
+        items:
+          type: string
+        type: array
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.IndustryChain:
+    properties:
+      downstream:
+        description: 下游（<50个汉字）
+        type: string
+      midstream:
+        description: 中游（<50个汉字）
+        type: string
+      upstream:
+        description: 上游（<50个汉字）
+        type: string
+    type: object
+  model.IndustryData:
+    properties:
+      industry_chain:
+        allOf:
+        - $ref: '#/definitions/model.IndustryChain'
+        description: 产业链结构
+      macro_trends:
+        description: 宏观环境和市场趋势（4条）
+        items:
+          $ref: '#/definitions/model.MacroTrend'
+        type: array
+      market_scale:
+        description: 市场规模与结构（2条）
+        items:
+          $ref: '#/definitions/model.MarketScale'
+        type: array
+      market_share:
+        description: 市场份额（top3-5）
+        items:
+          $ref: '#/definitions/model.MarketShare'
+        type: array
+    type: object
+  model.InvestmentItem:
+    properties:
+      content:
+        description: 内容（<100个汉字）
+        type: string
+      title:
+        description: 标题（<8个汉字）
+        type: string
+    type: object
+  model.InvestmentLogic:
+    properties:
+      long_term:
+        description: 长期价值（3条）
+        items:
+          $ref: '#/definitions/model.InvestmentItem'
+        type: array
+      medium_term:
+        description: 中期成长（3条）
+        items:
+          $ref: '#/definitions/model.InvestmentItem'
+        type: array
+      risk_warning:
+        description: 风险提示（3条）
+        items:
+          $ref: '#/definitions/model.InvestmentItem'
+        type: array
+      short_term:
+        description: 短期驱动（3条）
+        items:
+          $ref: '#/definitions/model.InvestmentItem'
+        type: array
+    type: object
+  model.KeyIndicators:
+    properties:
+      gross_profit_margin:
+        description: 毛利率（%）
+        type: number
+      net_profit_growth:
+        description: 净利润增长率（%）
+        type: number
+      revenue_growth:
+        description: 营收增长率（%）
+        type: number
+      roe:
+        description: 净资产收益率（%）
+        type: number
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.MacroEnvironment:
+    properties:
+      global_market_trends:
+        allOf:
+        - $ref: '#/definitions/model.MacroItem'
+        description: 全球市场趋势
+      policy_environment:
+        allOf:
+        - $ref: '#/definitions/model.MacroItem'
+        description: 政策环境分析
+    type: object
+  model.MacroItem:
+    properties:
+      description:
+        description: 描述
+        type: string
+      evidence:
+        description: 带数字的佐证
+        type: string
+    type: object
+  model.MacroTrend:
+    properties:
+      content:
+        description: 内容（<100个汉字）
+        type: string
+      title:
+        description: 标题（<8个汉字）
+        type: string
+    type: object
+  model.MainBusiness:
+    properties:
+      description:
+        description: 描述，小于50字
+        type: string
+      evidence:
+        description: 佐证，4条，每条小于20字
+        items:
+          type: string
+        type: array
+      name:
+        description: 名称
+        type: string
+      number:
+        description: 数值
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.MarketScale:
+    properties:
+      content:
+        description: 内容（<100个汉字）
+        type: string
+      title:
+        description: 标题（<8个汉字）
+        type: string
+    type: object
+  model.MarketScaleData:
+    properties:
+      annual_growth:
+        description: 年均增速
+        type: string
+      current_year:
+        description: 今年年份
+        type: string
+      current_year_prediction:
+        description: 今年的预测数据
+        type: string
+      data_source:
+        description: 数据来源
+        type: string
+      future_prediction:
+        description: 未来n年的预测数据
+        type: string
+      future_year:
+        description: 未来n年具体年份
+        type: string
+      previous_year:
+        description: 前一年年份
+        type: string
+      previous_year_data:
+        description: 前一年的数据
+        type: string
+    type: object
+  model.MarketShare:
+    properties:
+      percent:
+        description: 占比
+        type: number
+      title:
+        description: 公司名称
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.MarketingOpportunity:
+    properties:
+      background:
+        description: 背景依据（≤300字）
+        type: string
+      entry_logic:
+        description: 切入逻辑（≤300字）
+        type: string
+      matched_services:
+        description: 可匹配服务方向
+        items:
+          type: string
+        type: array
+      pain_point_ids:
+        description: 关联痛点ID
+        items:
+          type: string
+        type: array
+      reasonability_level:
+        description: 合理性等级：高/中/低
+        type: string
+      reasonability_reason:
+        description: 合理性原因（≤100字）
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.MarketingSummary:
+    properties:
+      precautions:
+        description: 注意事项（3条）
+        items:
+          $ref: '#/definitions/model.PrecautionItem'
+        type: array
+      priority_direction:
+        description: 优先切入方向
+        items:
+          $ref: '#/definitions/model.PriorityDirection'
+        type: array
+      strategy_advice:
+        description: 切入策略建议（3条）
+        items:
+          type: string
+        type: array
+    type: object
+  model.Milestone:
+    properties:
+      description:
+        description: 描述，50字以内
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.OtherData:
+    properties:
+      core_features:
+        description: 核心特征
+        items:
+          $ref: '#/definitions/model.CoreFeature'
+        type: array
+      executives:
+        description: 高管及实控人
+        items:
+          $ref: '#/definitions/model.Executive'
+        type: array
+    type: object
+  model.PrecautionItem:
+    properties:
+      description:
+        description: 描述
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.PriorityDirection:
+    properties:
+      advantage:
+        description: 优势
+        type: string
+      contact_target:
+        description: 接触对象（例如：董秘办、证券部）
+        type: string
+      entry_topic:
+        description: 切入话题
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.ProductCompareItem:
+    properties:
+      brand:
+        description: 品牌
+        type: string
+      brand_score:
+        description: 品牌力得分，1-5
+        type: integer
+      main_scenarios:
+        description: 主要场景
+        type: string
+      price:
+        description: 终端价格
+        type: string
+      product:
+        description: 产品
+        type: string
+      product_score:
+        description: 产品力得分，1-5
+        type: integer
+    type: object
+  model.ProductStructure:
+    properties:
+      percent:
+        description: 占比
+        type: number
+      title:
+        description: 产品名称
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.RiskAssessmentItem:
+    properties:
+      evidence:
+        description: 佐证，3条，小于20字
+        items:
+          type: string
+        type: array
+      level:
+        description: 等级，高、中、低
+        type: string
+      title:
+        description: 标题
+        type: string
+    type: object
+  model.RoadmapItem:
+    properties:
+      description:
+        description: 描述
+        type: string
+      title:
+        description: 标题
+        type: string
+      year:
+        description: 年份
+        type: string
+    type: object
+  model.Stock:
+    properties:
+      code:
+        description: 股票代码
+        type: string
+      float_shares:
+        description: 流通股本
+        type: number
+      industry:
+        description: 所属行业
+        type: string
+      list_date:
+        description: 上市日期 (YYYYMMDD)
+        type: string
+      market_type:
+        description: 市场类型（主板/创业板/科创板等）
+        type: string
+      name:
+        description: 股票名称
+        type: string
+      total_shares:
+        description: 总股本
+        type: number
+    type: object
+  model.User:
+    properties:
+      avatar:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      updated_at:
+        type: string
+      uuid:
+        type: string
+      wx_openid:
+        type: string
+      wx_unionid:
+        type: string
+    type: object
+  types.CoreSummaryData:
+    properties:
+      company_data:
+        allOf:
+        - $ref: '#/definitions/model.CompanyData'
+        description: 公司基本面
+      industry_data:
+        allOf:
+        - $ref: '#/definitions/model.IndustryData'
+        description: 行业基本面
+      investment_logic:
+        allOf:
+        - $ref: '#/definitions/model.InvestmentLogic'
+        description: 投资逻辑
+      other_data:
+        allOf:
+        - $ref: '#/definitions/model.OtherData'
+        description: 其他数据
+    type: object
+  types.CreateCoreSummaryReportRequest:
+    properties:
+      stock_code:
+        description: 股票代码
+        type: string
+    required:
+    - stock_code
+    type: object
+  types.CreateCoreSummaryReportResponse:
+    properties:
+      message:
+        description: 提示信息
+        type: string
+      report_id:
+        description: 报告UUID
+        type: string
+      status:
+        description: 状态
+        type: string
+    type: object
+  types.CreateDeepResearchReportRequest:
+    properties:
+      stock_code:
+        type: string
+    required:
+    - stock_code
+    type: object
+  types.CreateDeepResearchReportResponse:
+    properties:
+      message:
+        type: string
+      report_id:
+        type: string
+      status:
+        type: string
+    type: object
+  types.CreateMarketingOpportunityRequest:
+    properties:
+      stock_code:
+        type: string
+    required:
+    - stock_code
+    type: object
+  types.CreateMarketingOpportunityResponse:
+    properties:
+      analysis_id:
+        type: string
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+  types.DeepResearchData:
+    properties:
+      company_analysis:
+        allOf:
+        - $ref: '#/definitions/model.DeepCompanyAnalysis'
+        description: 公司分析
+      industry_analysis:
+        allOf:
+        - $ref: '#/definitions/model.DeepIndustryAnalysis'
+        description: 行业分析
+      investment_advice:
+        allOf:
+        - $ref: '#/definitions/model.DeepInvestmentAdvice'
+        description: 投资建议
+      other_data:
+        allOf:
+        - $ref: '#/definitions/model.OtherData'
+        description: 其他数据
+      references:
+        description: 参考资料
+        items:
+          $ref: '#/definitions/types.References'
+        type: array
+      summary:
+        allOf:
+        - $ref: '#/definitions/model.DeepSummary'
+        description: 摘要
+    type: object
+  types.DownloadReportStatusResponse:
+    properties:
+      download_url:
+        description: 成功时的下载链接
+        type: string
+      error_message:
+        description: 失败时的错误信息
+        type: string
+      file_name:
+        description: 原始文件名
+        type: string
+      file_size:
+        description: 文件大小（字节）
+        type: integer
+      status:
+        description: pending | processing | success | failed
+        type: string
+      upload_time:
+        description: 上传完成时间
+        type: string
+    type: object
+  types.DownloadReportTaskResponse:
+    properties:
+      task_id:
+        description: 任务 ID，用于轮询状态
+        type: string
+    type: object
+  types.GetConversationResponse:
+    properties:
+      context_report_id:
+        type: string
+      conversation_id:
+        type: string
+      created_at:
+        type: string
+      has_report_context:
+        type: boolean
+      last_message_at:
+        type: string
+      message_count:
+        description: 动态统计
+        type: integer
+      title:
+        type: string
+    type: object
+  types.GetCoreSummaryReportResponse:
+    properties:
+      company_name:
+        description: 公司名称
+        type: string
+      completed_at:
+        description: 完成时间
+        type: string
+      created_at:
+        description: 创建时间
+        type: string
+      current_stage:
+        description: 当前阶段（生成中时返回）
+        type: integer
+      data:
+        allOf:
+        - $ref: '#/definitions/types.CoreSummaryData'
+        description: 报告数据（已完成时返回）
+      report_id:
+        description: 报告UUID
+        type: string
+      stages:
+        description: 阶段详情（失败时返回）
+        items:
+          $ref: '#/definitions/types.ReportStageInfo'
+        type: array
+      status:
+        description: 状态：pending/processing/completed/failed
+        type: string
+      stock_code:
+        description: 股票代码
+        type: string
+      stock_name:
+        description: 股票名称
+        type: string
+      title:
+        description: 报告标题
+        type: string
+      total_stages:
+        description: 总阶段数（生成中时返回）
+        type: integer
+    type: object
+  types.GetDeepResearchReportResponse:
+    properties:
+      company_name:
+        description: 公司名称
+        type: string
+      completed_at:
+        description: 完成时间
+        type: string
+      created_at:
+        description: 创建时间
+        type: string
+      current_stage:
+        description: 当前阶段（生成中时返回）
+        type: integer
+      data:
+        allOf:
+        - $ref: '#/definitions/types.DeepResearchData'
+        description: 报告数据（已完成时返回）
+      report_id:
+        description: 报告UUID
+        type: string
+      stages:
+        description: 阶段详情（失败时返回）
+        items:
+          $ref: '#/definitions/types.ReportStageInfo'
+        type: array
+      status:
+        description: 状态：pending/processing/completed/failed
+        type: string
+      stock_code:
+        description: 股票代码
+        type: string
+      stock_name:
+        description: 股票名称
+        type: string
+      title:
+        description: 报告标题
+        type: string
+      total_stages:
+        description: 总阶段数（生成中时返回）
+        type: integer
+    type: object
+  types.GetHistoryRecordsResponse:
+    properties:
+      list:
+        description: 历史记录列表
+        items:
+          $ref: '#/definitions/types.HistoryRecordItem'
+        type: array
+      total:
+        description: 总数
+        type: integer
+    type: object
+  types.GetMarketingOpportunityResponse:
+    properties:
+      analysis_id:
+        type: string
+      company_name:
+        description: 公司名称
+        type: string
+      completed_at:
+        type: string
+      created_at:
+        type: string
+      current_stage:
+        type: integer
+      data:
+        $ref: '#/definitions/types.MarketingOpportunityData'
+      error_message:
+        type: string
+      last_error:
+        type: string
+      status:
+        type: string
+      stock_code:
+        type: string
+      stock_name:
+        type: string
+      title:
+        type: string
+      total_stages:
+        type: integer
+    type: object
+  types.GetMessagesResponse:
+    properties:
+      messages:
+        items:
+          $ref: '#/definitions/types.QAMessageItem'
+        type: array
+    type: object
+  types.HistoryRecordItem:
+    properties:
+      completed_at:
+        description: 完成时间
+        type: string
+      created_at:
+        description: 创建时间
+        type: string
+      record_id:
+        description: 报告UUID
+        type: string
+      status:
+        description: 状态
+        type: string
+      title:
+        description: 标题
+        type: string
+      type:
+        description: 记录类型
+        type: string
+    type: object
+  types.MarketingOpportunityData:
+    properties:
+      company_level_opportunities:
+        items:
+          $ref: '#/definitions/model.MarketingOpportunity'
+        type: array
+      company_profile:
+        $ref: '#/definitions/model.CompanyProfile'
+      executive_level_opportunities:
+        items:
+          $ref: '#/definitions/model.ExecutiveLevelOpportunity'
+        type: array
+      summary:
+        allOf:
+        - $ref: '#/definitions/model.MarketingSummary'
+        description: 综合营销切入建议
+    type: object
+  types.QAMessageItem:
+    properties:
+      assistant_answer:
+        type: string
+      created_at:
+        type: string
+      is_complete:
+        type: boolean
+      is_financial_related:
+        type: boolean
+      message_id:
+        type: integer
+      user_question:
+        type: string
+    type: object
+  types.References:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  types.ReportStageInfo:
+    properties:
+      completed_at:
+        description: 完成时间
+        type: string
+      error_message:
+        description: 历史错误信息
+        type: string
+      last_error:
+        description: 最后一次错误
+        type: string
+      retry_count:
+        description: 重试次数
+        type: integer
+      stage_name:
+        description: 阶段名称
+        type: string
+      stage_order:
+        description: 阶段顺序
+        type: integer
+      started_at:
+        description: 开始时间
+        type: string
+      status:
+        description: 状态：pending/processing/completed/failed
+        type: string
+    type: object
+  types.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      message:
+        type: string
+    type: object
+  types.SendMessageRequest:
+    properties:
+      conversation_id:
+        description: 可选：如果为空则创建新对话
+        type: string
+      question:
+        maxLength: 2000
+        minLength: 1
+        type: string
+      report_id:
+        description: 可选：关联的报告ID（仅首次创建时）
+        type: string
+    required:
+    - question
+    type: object
+  types.SendMessageResponse:
+    properties:
+      assistant_answer:
+        type: string
+      conversation_id:
+        type: string
+      created_at:
+        type: string
+      is_financial_related:
+        type: boolean
+      is_new_conversation:
+        type: boolean
+      message_id:
+        type: integer
+      user_question:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: ZX 后端服务 API 文档
+  title: ZX Backend API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: 检查服务是否正常运行
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  type: object
+              type: object
+      summary: 健康检查
+      tags:
+      - 系统
+  /v1/auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: 清除当前设备的登录态
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登出成功
+          schema:
+            $ref: '#/definitions/types.Response'
+        "500":
+          description: 登出失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 用户登出
+      tags:
+      - 认证
+  /v1/history-records:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的历史记录（包括报告等），支持分页、类型筛选和标题模糊搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      - description: 记录类型（如：core_summary）
+        in: query
+        name: type
+        type: string
+      - description: 标题模糊搜索
+        in: query
+        name: title
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GetHistoryRecordsResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取历史记录列表
+      tags:
+      - 历史记录
+  /v1/marketing-opportunity:
+    post:
+      consumes:
+      - application/json
+      description: 根据股票代码创建营销机会分析，后台异步生成
+      parameters:
+      - description: 创建营销机会分析请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateMarketingOpportunityRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.CreateMarketingOpportunityResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建营销机会分析
+      tags:
+      - 营销机会
+  /v1/marketing-opportunity/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 根据分析ID获取营销机会分析的详细信息，包括生成状态、进度和内容
+      parameters:
+      - description: 分析ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GetMarketingOpportunityResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取营销机会分析结果
+      tags:
+      - 营销机会
+  /v1/qa/conversation/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 获取对话的基本信息
+      parameters:
+      - description: 对话ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GetConversationResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取对话详情
+      tags:
+      - 问答
+  /v1/qa/conversation/{id}/messages:
+    get:
+      consumes:
+      - application/json
+      description: 获取对话的所有消息（前端轮询此接口获取最新回答）
+      parameters:
+      - description: 对话ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GetMessagesResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取消息列表
+      tags:
+      - 问答
+  /v1/qa/message:
+    post:
+      consumes:
+      - application/json
+      description: 发送问题并触发异步生成，前端轮询获取回答
+      parameters:
+      - description: 发送消息请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/types.SendMessageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.SendMessageResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 发送消息
+      tags:
+      - 问答
+  /v1/report/core-summary:
+    post:
+      consumes:
+      - application/json
+      description: 根据股票代码创建核心摘要报告，后台异步生成
+      parameters:
+      - description: 创建核心摘要报告请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateCoreSummaryReportRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.CreateCoreSummaryReportResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建核心摘要报告
+      tags:
+      - 报告
+  /v1/report/core-summary/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 根据报告UUID获取核心摘要报告的详细信息，包括生成状态、进度和内容
+      parameters:
+      - description: 报告UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GetCoreSummaryReportResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取核心摘要报告详情
+      tags:
+      - 报告
+  /v1/report/deep-research:
+    post:
+      consumes:
+      - application/json
+      description: 根据股票代码创建深度研究报告，后台异步生成
+      parameters:
+      - description: 创建深度研究报告请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/types.CreateDeepResearchReportRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.CreateDeepResearchReportResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 创建深度研究报告
+      tags:
+      - 报告
+  /v1/report/deep-research/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 根据报告UUID获取深度研究报告的详细信息，包括生成状态、进度和内容
+      parameters:
+      - description: 报告UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.GetDeepResearchReportResponse'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取深度研究报告详情
+      tags:
+      - 报告
+  /v1/report/download:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 接收报告内容（form data），落盘后立即返回 task_id，COS 上传由后台任务执行，前端通过 GET /v1/report/download/status/:task_id
+        轮询状态与下载链接
+      parameters:
+      - description: 报告文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功，返回 task_id
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.DownloadReportTaskResponse'
+              type: object
+        "400":
+          description: 参数错误
+          schema:
+            $ref: '#/definitions/types.Response'
+        "500":
+          description: 服务器错误
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 上传报告（异步）
+      tags:
+      - 下载
+  /v1/report/download/status/{task_id}:
+    get:
+      description: 根据 task_id 查询任务状态与结果（pending/processing/success/failed），success
+        时返回 download_url 等
+      parameters:
+      - description: 任务 ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 任务状态
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/types.DownloadReportStatusResponse'
+              type: object
+        "404":
+          description: 任务不存在或已过期
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 查询报告上传任务状态
+      tags:
+      - 下载
+  /v1/sms/login:
+    post:
+      consumes:
+      - application/json
+      description: 使用手机号和验证码登录，返回 JWT token
+      parameters:
+      - description: 登录信息
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/handler.LoginResponse'
+              type: object
+        "500":
+          description: 登录失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      summary: 短信验证码登录
+      tags:
+      - 认证
+  /v1/sms/send:
+    post:
+      consumes:
+      - application/json
+      description: 向指定手机号发送登录验证码（当前固定为 123456）
+      parameters:
+      - description: 手机号
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.SendCodeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/types.Response'
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      summary: 发送短信验证码
+      tags:
+      - 认证
+  /v1/stock/search:
+    get:
+      consumes:
+      - application/json
+      description: 根据股票代码或名称搜索股票基础信息。输入6位数字或SH/SZ+6位数字按代码精确搜索，否则按名称模糊搜索
+      parameters:
+      - description: 搜索关键词（股票代码或名称）
+        in: query
+        name: q
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Stock'
+                  type: array
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 搜索股票
+      tags:
+      - 股票
+  /v1/user/info:
+    get:
+      consumes:
+      - application/json
+      description: 根据 token 获取当前登录用户的详细信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/types.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.User'
+              type: object
+        "500":
+          description: 失败
+          schema:
+            $ref: '#/definitions/types.Response'
+      security:
+      - BearerAuth: []
+      summary: 获取当前用户信息
+      tags:
+      - 用户
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
